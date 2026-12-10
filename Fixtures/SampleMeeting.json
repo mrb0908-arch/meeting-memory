@@ -1,0 +1,139 @@
+{
+  "title": "Launch Planning Sync",
+  "duration": 129.5,
+  "lines": [
+    {
+      "speaker": "Alex",
+      "voice": "rms",
+      "text": "Okay, let's get started. Jordan, Priya, thanks for joining.",
+      "start": 0.5,
+      "end": 5.7
+    },
+    {
+      "speaker": "Jordan",
+      "voice": "awb",
+      "text": "Happy to be here. I have an update on the beta. Most of the feedback from testers was about onboarding.",
+      "start": 6.4,
+      "end": 12.57
+    },
+    {
+      "speaker": "Priya",
+      "voice": "slt",
+      "text": "Same on my side. Testers like the meal planner, but the first run asks too many questions.",
+      "start": 13.27,
+      "end": 19.77
+    },
+    {
+      "speaker": "Alex",
+      "voice": "rms",
+      "text": "Good. So the big question today is the launch date. We had talked about February tenth.",
+      "start": 20.48,
+      "end": 26.64
+    },
+    {
+      "speaker": "Jordan",
+      "voice": "awb",
+      "text": "I don't think February tenth is realistic. App Store review takes at least a week.",
+      "start": 27.34,
+      "end": 33.19
+    },
+    {
+      "speaker": "Priya",
+      "voice": "slt",
+      "text": "Agreed. If we move it to March third, we also get time to fix the onboarding.",
+      "start": 33.89,
+      "end": 39.34
+    },
+    {
+      "speaker": "Alex",
+      "voice": "rms",
+      "text": "Okay. We decided to move the public launch to March third. Let's lock that in.",
+      "start": 40.03,
+      "end": 45.68
+    },
+    {
+      "speaker": "Jordan",
+      "voice": "awb",
+      "text": "Sounds good. I'll update the press kit and the landing page by Friday.",
+      "start": 46.38,
+      "end": 51.09
+    },
+    {
+      "speaker": "Alex",
+      "voice": "rms",
+      "text": "Priya, can you write the onboarding checklist by next Tuesday?",
+      "start": 51.79,
+      "end": 56.55
+    },
+    {
+      "speaker": "Priya",
+      "voice": "slt",
+      "text": "Yes, I can do that. I'll also record a short demo video for the website.",
+      "start": 57.25,
+      "end": 62.11
+    },
+    {
+      "speaker": "Alex",
+      "voice": "rms",
+      "text": "Great. Next topic is pricing. We're thinking twenty dollars a year for the Premium plan.",
+      "start": 62.81,
+      "end": 69.17
+    },
+    {
+      "speaker": "Jordan",
+      "voice": "awb",
+      "text": "I like that. A monthly price feels like too much for a recipe app.",
+      "start": 69.87,
+      "end": 74.56
+    },
+    {
+      "speaker": "Priya",
+      "voice": "slt",
+      "text": "We should still offer a free trial. Fourteen days feels right.",
+      "start": 75.26,
+      "end": 79.33
+    },
+    {
+      "speaker": "Alex",
+      "voice": "rms",
+      "text": "Let's go with a fourteen day free trial and twenty dollars a year for Premium.",
+      "start": 80.03,
+      "end": 85.62
+    },
+    {
+      "speaker": "Jordan",
+      "voice": "awb",
+      "text": "One risk. The budget for ads is only two thousand dollars, so we need to be careful where we spend it.",
+      "start": 86.32,
+      "end": 93.2
+    },
+    {
+      "speaker": "Alex",
+      "voice": "rms",
+      "text": "We need to review the ad budget before the end of the month. I'll set up a meeting with the marketing team.",
+      "start": 93.91,
+      "end": 100.73
+    },
+    {
+      "speaker": "Priya",
+      "voice": "slt",
+      "text": "Last thing. Who is answering customer questions during launch week?",
+      "start": 101.43,
+      "end": 106.12
+    },
+    {
+      "speaker": "Jordan",
+      "voice": "awb",
+      "text": "I can cover support during launch week. I'll draft the FAQ tomorrow.",
+      "start": 106.82,
+      "end": 111.78
+    },
+    {
+      "speaker": "Alex",
+      "voice": "rms",
+      "text": "Perfect. To recap: the launch moves to March third, Premium is twenty dollars a year with a fourteen day trial, Jordan updates the press kit by Friday, and Priya writes the onboarding checklist by next Tuesday. Thanks, everyone.",
+      "start": 112.48,
+      "end": 128.81
+    }
+  ]
+}

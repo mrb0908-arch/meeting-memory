@@ -1,0 +1,230 @@
+name: MeetingMemory
+options:
+  bundleIdPrefix: com.brownsunited
+  deploymentTarget:
+    macOS: "14.0"
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  developmentLanguage: en
+
+settings:
+  base:
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+    DEVELOPMENT_TEAM: DQCG6D4Q9N
+    SWIFT_VERSION: "5.0"
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+
+packages:
+  MeetingMemoryKit:
+    path: Packages/MeetingMemoryKit
+  ArgmaxOSS:
+    url: https://github.com/argmaxinc/argmax-oss-swift
+    exactVersion: 1.1.1
+
+targets:
+  MeetingMemory:
+    type: application
+    platform: macOS
+    sources:
+      - path: MeetingMemoryMac
+      - path: Fixtures/SampleMeeting.m4a
+        buildPhase: resources
+    dependencies:
+      - package: MeetingMemoryKit
+      - package: ArgmaxOSS
+        product: WhisperKit
+      - package: ArgmaxOSS
+        product: SpeakerKit
+      - sdk: EventKit.framework
+      - sdk: ScreenCaptureKit.framework
+    info:
+      path: MeetingMemoryMac/Info.plist
+      properties:
+        CFBundleDisplayName: Meeting Memory
+        CFBundleName: Meeting Memory
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: © 2026 Shovel Town Tech
+        NSMicrophoneUsageDescription: Meeting Memory records your microphone during meetings you choose to record. The audio stays on this Mac.
+        NSRemindersFullAccessUsageDescription: Meeting Memory adds the action items you choose to Apple Reminders.
+        NSRemindersUsageDescription: Meeting Memory adds the action items you choose to Apple Reminders.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Audio
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.audio]
+          - CFBundleTypeName: Video
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.movie]
+    entitlements:
+      path: MeetingMemoryMac/MeetingMemory.entitlements
+      properties:
+        com.apple.security.device.audio-input: true
+        com.apple.security.personal-information.calendars: true
+    settings:
+      base:
+        PRODUCT_NAME: Meeting Memory
+        PRODUCT_MODULE_NAME: MeetingMemory
+        PRODUCT_BUNDLE_IDENTIFIER: com.brownsunited.meetingmemory
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        COMBINE_HIDPI_IMAGES: YES
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        ARCHS: arm64
+      configs:
+        Debug:
+          CODE_SIGN_IDENTITY: "-"
+          ENABLE_HARDENED_RUNTIME: NO
+        Release:
+          CODE_SIGN_IDENTITY: Developer ID Application
+          OTHER_CODE_SIGN_FLAGS: --timestamp
+          # Release builds leave the sample meeting out; the self-test takes it with --sample.
+          EXCLUDED_SOURCE_FILE_NAMES: SampleMeeting.m4a
+
+  MeetingMemoryTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: MeetingMemoryMacTests
+    dependencies:
+      - target: MeetingMemory
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brownsunited.meetingmemory.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Meeting Memory.app/Contents/MacOS/Meeting Memory
+        BUNDLE_LOADER: $(TEST_HOST)
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: YES
+
+  MeetingMemoryUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: MeetingMemoryMacUITests
+    dependencies:
+      - target: MeetingMemory
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brownsunited.meetingmemory.uitests
+        TEST_TARGET_NAME: MeetingMemory
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: YES
+
+  MeetingMemoryRecorder:
+    type: application
+    platform: iOS
+    sources:
+      - path: MeetingMemoryiOS
+    dependencies:
+      - package: MeetingMemoryKit
+    info:
+      path: MeetingMemoryiOS/Info.plist
+      properties:
+        CFBundleDisplayName: Meeting Memory
+        CFBundleName: Meeting Memory
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: Meeting Memory records meetings you choose to record, then sends the file to your own iCloud Drive for your Mac to transcribe.
+        UIBackgroundModes: [audio]
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiredDeviceCapabilities: [arm64, microphone]
+        LSSupportsOpeningDocumentsInPlace: false
+        UIFileSharingEnabled: true
+    settings:
+      base:
+        PRODUCT_NAME: Meeting Memory Recorder
+        PRODUCT_MODULE_NAME: MeetingMemoryRecorder
+        PRODUCT_BUNDLE_IDENTIFIER: com.brownsunited.meetingmemory.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+
+  MeetingMemoryRecorderTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MeetingMemoryiOSTests
+    dependencies:
+      - target: MeetingMemoryRecorder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brownsunited.meetingmemory.ios.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Meeting Memory Recorder.app/Meeting Memory Recorder
+        BUNDLE_LOADER: $(TEST_HOST)
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+
+  MeetingMemoryRecorderUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: MeetingMemoryiOSUITests
+    dependencies:
+      - target: MeetingMemoryRecorder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brownsunited.meetingmemory.ios.uitests
+        TEST_TARGET_NAME: MeetingMemoryRecorder
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+
+schemes:
+  MeetingMemory:
+    build:
+      targets:
+        MeetingMemory: all
+        MeetingMemoryTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - name: MeetingMemoryTests
+    archive:
+      config: Release
+  MeetingMemoryUITests:
+    build:
+      targets:
+        MeetingMemory: all
+        MeetingMemoryUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - name: MeetingMemoryUITests
+  MeetingMemoryRecorder:
+    build:
+      targets:
+        MeetingMemoryRecorder: all
+        MeetingMemoryRecorderTests: [test]
+        MeetingMemoryRecorderUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - name: MeetingMemoryRecorderTests
+        - name: MeetingMemoryRecorderUITests
+    archive:
+      config: Release

@@ -1,0 +1,18 @@
+{
+  "name": "Meeting Memory Recorder",
+  "subtitle": "Record meetings for your Mac",
+  "promotionalText": "Record a meeting on your iPhone. Meeting Memory on your Mac turns it into a transcript with speakers, decisions and action items.",
+  "description": "Meeting Memory Recorder is the iPhone half of Meeting Memory for Mac. Record a meeting on your phone. When you stop, the recording goes to your Mac through your own iCloud Drive, and Meeting Memory on the Mac writes the transcript, tells the speakers apart, and lists the decisions and action items.\n\nOn the phone\n• Record, pause and stop on one screen\n• A timer and a level meter show it's hearing the room\n• Keeps recording when the screen is locked. A phone call pauses it.\n• A list of your recordings, each marked once it's sent to your Mac\n• Play a recording back, or swipe to delete it\n\nSetting up\nChoose the iCloud Drive › Meeting Memory folder once. After that, every finished recording is copied there by itself. If iCloud is slow, recordings wait on the phone and are sent the next time you open the app.\n\nPrivacy\nRecordings go from your iPhone to your Mac through your own iCloud Drive, and nowhere else. There's no account, no ads, no analytics and no tracking. Recordings stay on your iPhone until you delete them.\n\nYou need Meeting Memory for Mac (macOS 14 or later on Apple silicon) to transcribe your recordings. The phone records and sends; the Mac does the rest.",
+  "keywords": "transcribe,transcript,minutes,notes,voice,audio,interview,call,mac,icloud,private,offline,dictaphone",
+  "supportUrl": "https://shoveltowntech.com/contact/",
+  "privacyPolicyUrl": "https://mrb0908-arch.github.io/meeting-memory/privacy.html",
+  "copyright": "2026 Shovel Town Tech",
+  "versionString": "1.0.0",
+  "primaryCategory": "PRODUCTIVITY",
+  "secondaryCategory": "BUSINESS",
+  "contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
+  "ageRating": "4+ (every content question None, every capability No)",
+  "exportCompliance": "ITSAppUsesNonExemptEncryption = NO in Info.plist",
+  "appPrivacy": "Data Not Collected",
+  "price": "Free"
+}

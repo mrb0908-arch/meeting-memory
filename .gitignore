@@ -1,0 +1,19 @@
+# Xcode / SwiftPM
+build/
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/configuration/
+# Release artifacts (attached to GitHub releases instead)
+dist/
+*.dmg
+*.xcarchive
+*.ipa
+# Local secrets
+*.p8
+.env
+.DS_Store
+# Hallmark render screenshots (local only)
+docs/.hallmark/
