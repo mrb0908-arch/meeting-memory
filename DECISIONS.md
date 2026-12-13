@@ -7,7 +7,7 @@ Choices made during the build where the brief left room. Each one is the simples
 - **One workspace, generated project.** `project.yml` (XcodeGen) is the source of truth. The generated `MeetingMemory.xcodeproj` is committed so the workspace opens without XcodeGen. Run `xcodegen generate` after adding files.
 - **Shared Swift package.** `Packages/MeetingMemoryKit` holds everything that isn't UI or hardware: storage, transcript parsing, search, Ask, summaries, action items, voice memory and Markdown export. Both apps use it, and its tests run with `swift test`.
 - **Swift 5 language mode** on the Swift 6.4 toolchain. WhisperKit and AVFoundation types are not all `Sendable` yet, and strict mode adds churn without catching real bugs here. App code still uses `@MainActor` and actors.
-- **Version 1.0.0 (build 1)** for both apps, set once in `project.yml`.
+- Both apps shipped as **1.0.0 (build 1)**. The next Mac build is 2 in `project.yml`. The iPhone build stays at 1.
 
 ## Speech and speakers
 
@@ -56,13 +56,13 @@ Choices made during the build where the brief left room. Each one is the simples
 - **Apple silicon only** (`ARCHS = arm64`). WhisperKit is built for Apple silicon, and one architecture keeps the app smaller and the build simpler. The website and README say so.
 - **Debug builds are signed ad hoc without hardened runtime,** so the hosted unit tests can load into the app.
 - **Two release scripts.** `Scripts/release-mac.sh` archives the Mac app, checks the signature, runs the golden-path self-test on the signed Release app, builds and signs the DMG, notarizes it with the App Store Connect API key, staples the ticket and checks it with Gatekeeper (`spctl`). `Scripts/release-ios.sh` archives the iPhone recorder and uploads it to TestFlight with the same key. Neither prints the key.
-- **iPhone: TestFlight** (App Store Connect), automatic signing, team DQCG6D4Q9N. The recorder ships a privacy manifest (`PrivacyInfo.xcprivacy`: no tracking, no data collected, UserDefaults for its own settings), which App Store Connect requires. It also declares that it uses no non-exempt encryption, so builds don't stop at the export-compliance question.
+- **iPhone via the [App Store](https://apps.apple.com/us/app/meeting-memory-recorder/id6845322581)** with TestFlight for beta testing, automatic signing, team DQCG6D4Q9N. The recorder ships a privacy manifest (`PrivacyInfo.xcprivacy`: no tracking, no data collected, UserDefaults for its own settings), which App Store Connect requires. It also declares that it uses no non-exempt encryption, so builds don't stop at the export-compliance question.
 - **Bundle IDs:** `com.brownsunited.meetingmemory` (Mac) and `com.brownsunited.meetingmemory.ios` (iPhone).
 - **App Store name: Meeting Memory Recorder.** "Meeting Memory" was already taken on the App Store. The listing lives in `AppStore/listing.json`: Productivity (with Business second), free, every age-rating answer "none", and "Data Not Collected" for App Privacy. The support link is the Shovel Town Tech contact page, and the privacy policy is `docs/privacy.html` on the website.
 - **Every App Store country except mainland China.** Apps there need a government (ICP) filing number.
 - **App Store screenshots come from a UI test.** `AppStoreScreenshotTests` (opt-in) records, pauses and stops in the 6.9-inch iPhone Simulator, and `Scripts/appstore-screenshots.sh` saves the frames to `AppStore/screenshots/6.9`. They show the real app at Apple's required size.
-- **Open-source licences ship with the Mac app.** `Acknowledgements.txt` (WhisperKit and SpeakerKit under the MIT License, and code derived from swift-transformers under the Apache License 2.0) is bundled, and the About window shows it. It uses the system label colour so it is readable in dark mode. The 1.0.0 build was made before this file existed, so its release carries the file as a separate download. The iPhone recorder contains no third-party code.
-- **Pricing on the landing page:** one product, **Meeting Memory Pro, $49 one time** (Mac app, iPhone recorder, every feature, free 1.x updates). There is no free tier and no license check in the app yet. Until a checkout is connected, the download buttons link straight to the DMG.
+- **Open-source licences ship with the Mac app.** `Acknowledgements.txt` (WhisperKit and SpeakerKit under the MIT License, and code derived from swift-transformers under the Apache License 2.0) is bundled, and the About window shows it. It uses the system label colour so it is readable in dark mode. Build 1 predates this file. Its release and the website link to the licences separately. Build 2 includes them in the app. The iPhone recorder contains no third-party code.
+- **Free direct download.** The Mac app and iPhone recorder are free. The source is public, with all rights reserved by Shovel Town Tech. Third-party components keep their own licences.
 - **Download from GitHub Releases, website from GitHub Pages.** The DMG and its SHA-256 checksum are attached to the `v1.0.0` release, and Pages serves the site from `/docs`.
 
 ## Testing

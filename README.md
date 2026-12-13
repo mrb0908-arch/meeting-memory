@@ -4,6 +4,10 @@ Meeting Memory records, transcribes and searches your meetings on your Mac. None
 
 It is a Mac app (macOS 14 or later, Apple silicon) and an iPhone recorder (iOS 17 or later). This is version 1.0.0.
 
+[Download for Mac](https://github.com/mrb0908-arch/meeting-memory/releases/download/v1.0.0/Meeting-Memory-1.0.0.dmg) · [Open-source licenses](https://github.com/mrb0908-arch/meeting-memory/releases/download/v1.0.0/Acknowledgements.txt) · [Get the iPhone recorder](https://apps.apple.com/us/app/meeting-memory-recorder/id6845322581) · [Privacy policy](https://mrb0908-arch.github.io/meeting-memory/privacy.html)
+
+Both apps are free. Open the disk image and drag Meeting Memory to Applications. To transcribe iPhone recordings, choose the Meeting Memory folder in iCloud Drive on your iPhone and open Meeting Memory on your Mac.
+
 <img src="docs/assets/screens/hero-ask.webp" width="760" alt="The Mac app. On the left, Ask answers two questions with quotes and links to the second each was said. On the right, the meeting's transcript with three named speakers.">
 
 ## What it does

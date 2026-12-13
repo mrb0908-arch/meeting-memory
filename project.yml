@@ -71,6 +71,7 @@ targets:
         com.apple.security.personal-information.calendars: true
     settings:
       base:
+        CURRENT_PROJECT_VERSION: 2
         PRODUCT_NAME: Meeting Memory
         PRODUCT_MODULE_NAME: MeetingMemory
         PRODUCT_BUNDLE_IDENTIFIER: com.brownsunited.meetingmemory
